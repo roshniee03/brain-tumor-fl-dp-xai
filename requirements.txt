@@ -1,0 +1,30 @@
+# requirements.txt
+#
+# NOTE ON tensorflow-privacy: it is UNMAINTAINED since Feb 2024 (v0.9.0 was
+# its last release) and does not support TensorFlow 2.16+ or Python 3.12+,
+# which Colab now ships by default. Installing tensorflow-privacy there will
+# fail (no matching tensorflow==2.15.0 wheel for Python 3.12) or, if forced
+# onto an older Python, crash on import with:
+#   ImportError: cannot import name 'estimator_training' from
+#   'tensorflow.python.distribute'
+# (both confirmed while building this pipeline).
+#
+# FIX USED HERE: dp_sgd.py implements DP-SGD manually (per-example gradient
+# clipping + Gaussian noise) and uses `dp-accounting` for privacy accounting
+# instead — that package IS actively maintained and installs cleanly on
+# current TensorFlow/Python. tensorflow-privacy is NOT required by any file
+# in this project.
+
+tensorflow
+dp-accounting
+flwr
+scikit-learn
+pandas
+numpy
+opencv-python-headless
+lime
+shap
+scikit-image
+imagehash
+pillow
+matplotlib
